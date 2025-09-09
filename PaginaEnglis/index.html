@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ViaConnect Telecom — 24/7 Phone & VoIP Support</title>
+  <meta name="description" content="24/7 phone and VoIP support: installation, maintenance, and migration for businesses." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">ViaConnect Telecom</div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#vacancies">Vacancies</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <button class="theme-toggle" title="Toggle dark mode">🌙</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero fade-in" aria-labelledby="hero-title">
+      <div>
+        <p class="topline">Support & Solutions</p>
+        <h1 id="hero-title">24/7 Phone & VoIP Support for Your Business</h1>
+        <p>Installation, maintenance, and incident management with certified technicians. Seamless VoIP migration and SLAs tailored to your needs.</p>
+        <a class="cta" href="#contact">Request Assistance</a>
+      </div>
+      <aside aria-label="Quick Contact" class="fade-in">
+        <div class="quick-contact">
+          <h3>Quick Contact</h3>
+          <p><strong>Phone:</strong> <a href="tel:+18095551234">+1 (809) 555-1234</a></p>
+          <p><strong>Email:</strong> <a href="mailto:support@viaconnect.com">support@viaconnect.com</a></p>
+          <p><strong>Hours:</strong> 24/7 (depending on plan)</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services" class="fade-in" aria-labelledby="services-title">
+      <h2 id="services-title">Our Services</h2>
+      <input type="text" id="search-services" placeholder="🔍 Search services...">
+      <div class="services">
+        <article class="card"><h3>24/7 Support</h3><p>Immediate remote and phone assistance, diagnostics, and voice issue resolution.</p></article>
+        <article class="card"><h3>Installation & Migration</h3><p>PBX cloud/on-site setup and VoIP migration with no service interruption.</p></article>
+        <article class="card"><h3>Preventive Maintenance</h3><p>Regular check-ups to prevent failures and extend infrastructure lifespan.</p></article>
+        <article class="card"><h3>Incident Management</h3><p>Ticketing, monitoring, and reporting with continuous improvement.</p></article>
+      </div>
+    </section>
+
+    <section id="vacancies" class="fade-in" aria-labelledby="vacancies-title">
+      <h2 id="vacancies-title">Job Vacancies</h2>
+      <input type="text" id="search-vacancies" placeholder="🔍 Search vacancies...">
+      <div class="vacancies">
+        <article class="card"><h3>Technical Support Specialist</h3><p>Provide 24/7 remote support to customers. Troubleshoot phone lines, VoIP, and PBX systems.</p><p><strong>Location:</strong> Santo Domingo · <strong>Type:</strong> Full-time</p></article>
+        <article class="card"><h3>Network Engineer</h3><p>Responsible for PBX installations, VoIP migration, and system optimization. Requires experience with Cisco, Asterisk, or similar platforms.</p><p><strong>Location:</strong> Remote/On-site · <strong>Type:</strong> Contract</p></article>
+        <article class="card"><h3>Customer Service Representative</h3><p>Handle incoming calls, create tickets, and assist clients. Bilingual English/Spanish preferred.</p><p><strong>Location:</strong> Santo Domingo · <strong>Type:</strong> Part-time</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="fade-in" aria-labelledby="about-title">
+      <h2 id="about-title">About ViaConnect</h2>
+      <p>We are a team of certified technicians with expertise in voice and data. Our mission is to keep your company’s communication reliable, secure, and efficient.</p>
+    </section>
+
+    <section id="contact" class="fade-in" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact Us</h2>
+      <p>Fill out the form below and our team will get back to you shortly.</p>
+      <form id="contact-form">
+        <label>Name<input type="text" name="Name" required /></label>
+        <label>Company<input type="text" name="Company" /></label>
+        <label>Phone<input type="tel" name="Phone" required /></label>
+        <label>Email<input type="email" name="Email" required /></label>
+        <label>Message<textarea name="Message" rows="5" required></textarea></label>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="form-status"></p>
+    </section>
+
+    <footer>
+      <div>
+        <strong>ViaConnect Telecom</strong> · Phone & VoIP Support · 
+        <a href="mailto:support@viaconnect.com">support@viaconnect.com</a><br>
+        © <span id="year"></span> ViaConnect Telecom
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark Mode toggle
+    const toggle=document.querySelector('.theme-toggle');
+    toggle.addEventListener('click',()=>{
+      document.body.dataset.theme=document.body.dataset.theme==="dark"?"light":"dark";
+      toggle.textContent=document.body.dataset.theme==="dark"?"☀️":"🌙";
+    });
+    document.body.dataset.theme="light";
+
+    // Fade-in animaciones
+    const elements=document.querySelectorAll('.fade-in');
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    },{threshold:0.2});
+    elements.forEach(el=>observer.observe(el));
+
+    // Buscadores
+    function setupSearch(inputId,containerSelector){
+      const input=document.getElementById(inputId);
+      const cards=document.querySelectorAll(containerSelector+" .card");
+      input.addEventListener('input',()=>{
+        const q=input.value.toLowerCase();
+        cards.forEach(c=>{
+          c.style.display=c.textContent.toLowerCase().includes(q)?"block":"none";
+        });
+      });
+    }
+    setupSearch("search-services",".services");
+    setupSearch("search-vacancies",".vacancies");
+
+    // Validación formulario
+    const form=document.getElementById("contact-form");
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      const status=document.getElementById("form-status");
+      status.textContent="✅ Message sent successfully! (Demo)";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
